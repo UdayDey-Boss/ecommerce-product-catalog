@@ -6,6 +6,7 @@ import ProductCard from "../components/ProductCard";
 import SkeletonCard from "../components/SkeletonCard";
 import ProductModal from "../components/ProductModal";
 import FilterSidebar from "../components/FilterSidebar";
+import SearchBar from "../components/SearchBar";
 
 function HomePage() {
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -16,6 +17,7 @@ function HomePage() {
   let sort = searchParams.get("sort");
   let minPrice = searchParams.get("minPrice");
   let maxPrice = searchParams.get("maxPrice");
+  let search = searchParams.get("search");
 
   if (category === null) {
     category = "all";
@@ -28,6 +30,9 @@ function HomePage() {
   }
   if (maxPrice === null) {
     maxPrice = "";
+  }
+  if (search === null) {
+    search = "";
   }
 
   function changeCategory(newCategory) {
@@ -51,6 +56,12 @@ function HomePage() {
   function changeMaxPrice(newMax) {
     const newParams = new URLSearchParams(searchParams);
     newParams.set("maxPrice", newMax);
+    setSearchParams(newParams);
+  }
+
+  function changeSearch(newSearch) {
+    const newParams = new URLSearchParams(searchParams);
+    newParams.set("search", newSearch);
     setSearchParams(newParams);
   }
 
@@ -105,6 +116,14 @@ function HomePage() {
     let allProducts = productsQuery.data.products;
     let filteredProducts = allProducts;
 
+    if (search !== "") {
+      let lowerSearch = search.toLowerCase();
+      filteredProducts = filteredProducts.filter(function (product) {
+        let lowerTitle = product.title.toLowerCase();
+        return lowerTitle.includes(lowerSearch);
+      });
+    }
+
     if (category !== "all") {
       filteredProducts = filteredProducts.filter(function (product) {
         return product.category === category;
@@ -125,7 +144,6 @@ function HomePage() {
       });
     }
 
-    // Sort
     if (sort === "low-to-high") {
       filteredProducts = filteredProducts.slice().sort(function (a, b) {
         return a.price - b.price;
@@ -177,6 +195,8 @@ function HomePage() {
   return (
     <div>
       <h1 className="text-2xl font-bold text-gray-800 mb-6">Product Catalog</h1>
+
+      <SearchBar search={search} onSearchChange={changeSearch} />
 
       <FilterSidebar
         category={category}
