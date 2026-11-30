@@ -1,75 +1,65 @@
 function FilterSidebar(props) {
+  let allStyle = "text-left text-sm text-gray-600 hover:text-orange-600";
+  if (props.category === "all") {
+    allStyle = "text-left text-sm font-semibold text-orange-600";
+  }
+
   return (
-    <div className="bg-white p-4 rounded-lg border border-gray-200 mb-6 flex flex-col md:flex-row gap-4">
-      <div className="flex-1">
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Category
-        </label>
-        <select
-          value={props.category}
-          onChange={function (e) {
-            props.onCategoryChange(e.target.value);
+    <div className="rounded bg-white p-4">
+      <h2 className="mb-3 text-sm font-bold text-gray-800">Category</h2>
+      <div className="mb-6 flex flex-col gap-2 border-b border-gray-200 pb-6">
+        <button
+          onClick={function () {
+            props.onCategoryChange("all");
           }}
-          className="w-full border border-gray-300 p-2 rounded-lg bg-gray-50"
+          className={allStyle}
         >
-          <option value="all">All Categories</option>
+          All Categories
+        </button>
 
-          {props.categories.map(function (cat) {
-            return (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            );
-          })}
-        </select>
+        {props.categories.map(function (cat) {
+          let textStyle =
+            "text-left text-sm capitalize text-gray-600 hover:text-orange-600";
+          if (props.category === cat) {
+            textStyle =
+              "text-left text-sm font-semibold capitalize text-orange-600";
+          }
+
+          return (
+            <button
+              key={cat}
+              onClick={function () {
+                props.onCategoryChange(cat);
+              }}
+              className={textStyle}
+            >
+              {cat}
+            </button>
+          );
+        })}
       </div>
 
-      <div className="flex-1 flex gap-2">
-        <div className="flex-1">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Min Price
-          </label>
-          <input
-            type="number"
-            value={props.minPrice}
-            onChange={function (e) {
-              props.onMinPriceChange(e.target.value);
-            }}
-            className="w-full border border-gray-300 p-2 rounded-lg bg-gray-50"
-            placeholder="e.g. 10"
-          />
-        </div>
-        <div className="flex-1">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Max Price
-          </label>
-          <input
-            type="number"
-            value={props.maxPrice}
-            onChange={function (e) {
-              props.onMaxPriceChange(e.target.value);
-            }}
-            className="w-full border border-gray-300 p-2 rounded-lg bg-gray-50"
-            placeholder="e.g. 1000"
-          />
-        </div>
-      </div>
-
-      <div className="flex-1">
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Sort By
-        </label>
-        <select
-          value={props.sort}
+      <h2 className="mb-3 text-sm font-bold text-gray-800">Price Range ($)</h2>
+      <div className="flex items-center gap-2">
+        <input
+          type="number"
+          value={props.minPrice}
           onChange={function (e) {
-            props.onSortChange(e.target.value);
+            props.onMinPriceChange(e.target.value);
           }}
-          className="w-full border border-gray-300 p-2 rounded-lg bg-gray-50"
-        >
-          <option value="default">Default</option>
-          <option value="low-to-high">Price: Low to High</option>
-          <option value="high-to-low">Price: High to Low</option>
-        </select>
+          className="w-full rounded border border-gray-300 px-2 py-2 text-sm text-gray-800 focus:border-orange-500 focus:outline-none"
+          placeholder="Min"
+        />
+        <span className="text-gray-400">-</span>
+        <input
+          type="number"
+          value={props.maxPrice}
+          onChange={function (e) {
+            props.onMaxPriceChange(e.target.value);
+          }}
+          className="w-full rounded border border-gray-300 px-2 py-2 text-sm text-gray-800 focus:border-orange-500 focus:outline-none"
+          placeholder="Max"
+        />
       </div>
     </div>
   );

@@ -1,3 +1,5 @@
+import { FaStar } from "react-icons/fa";
+
 function ProductCard(props) {
   const product = props.product;
   const onClick = props.onClick;
@@ -7,15 +9,35 @@ function ProductCard(props) {
       onClick={function () {
         onClick(product);
       }}
-      className="bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-2 shadow-sm hover:shadow-md cursor-pointer transition"
+      className="group flex cursor-pointer flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition duration-300 hover:border-orange-400 hover:shadow-xl"
     >
-      <img
-        src={product.thumbnail}
-        alt={product.title}
-        className="w-full h-40 object-cover rounded"
-      />
-      <h2 className="text-lg font-bold text-gray-800">{product.title}</h2>
-      <p className="text-gray-600 font-medium">${product.price}</p>
+      <div className="aspect-square w-full overflow-hidden bg-gray-100">
+        <img
+          src={product.image}
+          alt={product.title}
+          className="h-full w-full object-contain p-6 mix-blend-multiply transition duration-500 group-hover:scale-105"
+        />
+      </div>
+
+      <div className="flex flex-1 flex-col p-3">
+        <h2 className="mb-2 line-clamp-2 min-h-10 text-sm text-gray-700">
+          {product.title}
+        </h2>
+
+        <p className="mb-2 text-lg font-bold text-orange-500">
+          ${product.price}
+        </p>
+
+        <div className="mt-auto flex items-center gap-1">
+          <FaStar className="text-xs text-yellow-400" />
+          <span className="text-xs font-semibold text-gray-700">
+            {product.rating.rate}
+          </span>
+          <span className="text-xs text-gray-400">
+            ({product.rating.count})
+          </span>
+        </div>
+      </div>
     </div>
   );
 }
